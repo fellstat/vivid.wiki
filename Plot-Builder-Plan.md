@@ -3,6 +3,91 @@ TODO
 
 # Requirements
 
+Below are some plots to keep in mind. The interface does not have to be, and perhaps should not be, a direct mirror of the code.
 
+```
+# Novice: Make a histogram
+(
+  ggplot(mtcars, aes(mpg)) +
+  geom_histogram(bins=20) +
+  theme_bw()
+) %>% ggplotly()
+
+# Novice: Make a statter plot
+(
+  ggplot(mtcars, aes(wt, mpg)) + 
+    geom_point() + 
+    theme_bw()
+) %>% ggplotly()
+
+# Novice: with labels
+(
+  ggplot(mtcars, aes(wt, mpg)) + 
+    geom_point() + 
+    ggtitle("Scatter") +
+    xlab("weight") + 
+    ylab("MPG") + 
+    theme_bw()
+) %>% ggplotly()
+
+# Novice: Make a statter plot
+(
+  ggplot(diamonds, aes(cut, price)) + 
+    geom_boxplot() + 
+    theme_bw()
+) %>% ggplotly()
+
+# Novice: Make a dot plot
+(
+  ggplot(diamonds, aes(x=color, y=cut, fill=stat(count))) + 
+    stat_bin2d() + 
+    scale_fill_gradient2() + 
+    theme_bw()
+) %>% ggplotly()
+
+
+
+# Moderate: with colors and line
+(
+  ggplot(mtcars, aes(wt, mpg, color=factor(cyl))) + 
+    geom_point() + 
+    geom_smooth() + 
+    theme_bw()
+) %>% ggplotly()
+
+# Moderate: faceting
+(
+  ggplot(mtcars, aes(wt, mpg)) + 
+    geom_point() + 
+    geom_smooth() + 
+    facet_wrap(~cyl) + 
+    theme_bw()
+) %>% ggplotly()
+
+
+library(gapminder)
+# Advanced: Animation + log scale axis
+(
+  ggplot(gapminder, aes(gdpPercap, lifeExp, color = continent)) +
+    geom_point(aes(size = pop, frame = year, ids = country)) +
+    scale_x_log10() + 
+    theme_bw()
+) %>% ggplotly()
+
+
+
+# Advanced: Violin and Summary
+(
+  ggplot(mtcars, aes(factor(cyl), mpg)) + 
+    geom_violin(color="white",fill="grey90") +
+    stat_summary(fun.data=function(x) data.frame(
+      y=mean(x, na.rm=TRUE), 
+      ymin=mean(x, na.rm=TRUE)-sd(x,na.rm=TRUE), 
+      ymax=mean(x, na.rm=TRUE)+sd(x,na.rm=TRUE)),
+      color="red") +
+    coord_flip() +
+    theme_bw()
+) %>% ggplotly()
+```
 
 # Designs
