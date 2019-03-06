@@ -66,7 +66,7 @@ Below are some plots to keep in mind. The interface does not have to be, and per
     theme_bw()
 ) %>% ggplotly()
 
-# Novice: Make a box plot (categorical x numeric y)
+# Novice: Make a multiple histogram plot (numeric x categorical y)
 library(ggridges)
 #( #doesn't yet work with plotly
   ggplot(diamonds, aes(price, cut)) + 
