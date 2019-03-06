@@ -74,7 +74,7 @@ library(ggridges)
     theme_ridges()
 #) %>% ggplotly()
 
-# Novice: Make a dot plot
+# Novice: Make a grid plot
 (
   ggplot(diamonds, aes(x=color, y=cut, fill=stat(count))) + 
     stat_bin2d() + 
