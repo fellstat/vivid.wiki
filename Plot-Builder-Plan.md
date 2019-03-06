@@ -6,14 +6,42 @@ TODO
 Below are some plots to keep in mind. The interface does not have to be, and perhaps should not be, a direct mirror of the code.
 
 ```
-# Novice: Make a histogram
+
+# Novice: Make a histogram (numeric x)
 (
   ggplot(mtcars, aes(mpg)) +
   geom_histogram(bins=20) +
   theme_bw()
 ) %>% ggplotly()
 
-# Novice: Make a statter plot
+# Novice: Make a bar plot (categorical x)
+(
+  ggplot(mtcars, aes(cyl)) +
+    geom_bar() +
+    theme_bw()
+) %>% ggplotly()
+
+# Novice: Make a single boxplot (numeric y)
+(
+  ggplot(mtcars, aes(mpg, x="")) +
+    geom_boxplot() +
+    xlab("") +
+    theme_bw()
+) %>% ggplotly()
+
+# Novice: Make a bar plot (categorical y)
+
+(
+  mtcars %>% 
+    group_by(cyl) %>% 
+    summarise( count= n()) %>% 
+    ggplot(aes(x=count, y=cyl)) +
+    geom_point(size=2) +
+    geom_errorbarh(aes(xmax=count), xmin=0, height=0) +
+    theme_bw()
+) %>% ggplotly()
+
+# Novice: Make a statter plot (numeric x and y)
 (
   ggplot(mtcars, aes(wt, mpg)) + 
     geom_point() + 
@@ -30,12 +58,21 @@ Below are some plots to keep in mind. The interface does not have to be, and per
     theme_bw()
 ) %>% ggplotly()
 
-# Novice: Make a statter plot
+
+# Novice: Make a box plot (categorical x numeric y)
 (
   ggplot(diamonds, aes(cut, price)) + 
     geom_boxplot() + 
     theme_bw()
 ) %>% ggplotly()
+
+# Novice: Make a box plot (categorical x numeric y)
+library(ggridges)
+#( #doesn't yet work with plotly
+  ggplot(diamonds, aes(price, cut)) + 
+    stat_binline(bins = 50, scale = .7, draw_baseline = FALSE) +
+    theme_ridges()
+#) %>% ggplotly()
 
 # Novice: Make a dot plot
 (
@@ -88,6 +125,7 @@ library(gapminder)
     coord_flip() +
     theme_bw()
 ) %>% ggplotly()
+
 ```
 
 # Designs
