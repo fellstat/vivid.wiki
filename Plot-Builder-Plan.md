@@ -5,7 +5,7 @@ TODO
 
 Below are some plots to keep in mind. The interface does not have to be, and perhaps should not be, a direct mirror of the code.
 
-```
+```r
 
 # Novice: Make a histogram (numeric x)
 (
