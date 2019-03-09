@@ -129,3 +129,9 @@ library(gapminder)
 ```
 
 # Designs
+
+
+[[/designs/design1.png|main]]
+[[/designs/design2.png|main]]
+
+
